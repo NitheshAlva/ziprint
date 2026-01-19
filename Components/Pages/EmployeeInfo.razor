@@ -1,0 +1,309 @@
+@page "/employee-information"
+@layout EmployeeInfoLayout
+@rendermode InteractiveServer
+@attribute [StreamRendering]
+@using ziprint.Models
+@using ziprint.Services
+@inject EmployeeService EmployeeService
+@inject ILogger<EmployeeInfo> Logger
+@inject NavigationManager Navigation
+
+<div class="emp-page">
+<!-- Sidebar -->
+<div class="emp-sidebar">
+  <div class="emp-sidebar-header">
+    <h1 class="emp-sidebar-title">ZIPRINT</h1>
+    <p class="emp-sidebar-subtitle">Packing Module Application</p>
+  </div>
+
+  <div class="emp-sidebar-divider"></div>
+
+  <!-- Main Menu -->
+  <div class="emp-sidebar-menu">
+    <a href="#" class="emp-sidebar-item">
+      <svg class="emp-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M3 12h1m17 0h1M12 3v1m0 17v1"/>
+      </svg>
+      <span>Packing Dashboard</span>
+    </a>
+
+    <a href="#" class="emp-sidebar-item">
+      <svg class="emp-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+      </svg>
+      <span>Plant and Station Details</span>
+    </a>
+
+    <a href="#" class="emp-sidebar-item">
+      <svg class="emp-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+      </svg>
+      <span>Customer Information</span>
+    </a>
+
+    <a href="#" class="emp-sidebar-item">
+      <svg class="emp-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+      </svg>
+      <span>Part Information</span>
+    </a>
+
+    <a href="/employee-information" class="emp-sidebar-item active">
+      <svg class="emp-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+      </svg>
+      <span>Employee Information</span>
+    </a>
+
+    <a href="#" class="emp-sidebar-item">
+      <svg class="emp-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+      </svg>
+      <span>QR Code Information</span>
+      <svg class="emp-sidebar-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M9 5l7 7-7 7"/>
+      </svg>
+    </a>
+
+    <a href="#" class="emp-sidebar-item">
+      <svg class="emp-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="3" width="7" height="7"/>
+        <rect x="14" y="3" width="7" height="7"/>
+        <rect x="14" y="14" width="7" height="7"/>
+        <rect x="3" y="14" width="7" height="7"/>
+      </svg>
+      <span>Part and QR Mapping</span>
+    </a>
+
+    <a href="#" class="emp-sidebar-item">
+      <svg class="emp-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <span>Shift Details</span>
+    </a>
+  </div>
+
+  <div class="emp-sidebar-divider"></div>
+
+  <!-- Bottom Item -->
+  <div class="emp-sidebar-bottom">
+    <a href="#" class="emp-sidebar-item">
+      <svg class="emp-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+      </svg>
+      <span>Sign Out</span>
+    </a>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="emp-content">
+  <!-- Header -->
+  <div class="emp-header">
+    <img src="/images/chamundi.png" alt="Chamundi" class="emp-logo"/>
+    <h1 class="emp-title">Employee Information</h1>
+    <div class="emp-dots">
+      <span class="emp-dot"></span>
+      <span class="emp-dot"></span>
+      <span class="emp-dot"></span>
+    </div>
+  </div>
+
+  <!-- Main Card -->
+  <div class="emp-card">
+    <!-- Search Row -->
+    <div class="emp-search-row">
+      <span class="emp-search-title">Employee Information</span>
+      <div class="emp-divider"></div>
+      <div class="emp-dropdown-group">
+        <label class="emp-label">Employee ID</label>
+        <div class="emp-select-box">
+          <select @bind="_selectedEmployeeId" @bind:after="OnEmployeeChanged" class="emp-select">
+            <option value="">Select</option>
+            @foreach (var emp in _employees)
+            {
+              <option value="@emp.EmployeeId">@emp.EmployeeId</option>
+            }
+          </select>
+        </div>
+      </div>
+      <button class="emp-view-btn" @onclick="LoadSelectedEmployee">View</button>
+      <div class="emp-action-buttons">
+        <button class="emp-dot-btn"></button>
+        <button class="emp-dot-btn"></button>
+        <a href="#" class="emp-add-link">
+          <svg class="emp-add-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v8m-4-4h8"/>
+          </svg>
+          <span>Add a new employee</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Employee Details -->
+    @if (_selectedEmployee != null)
+    {
+      <div class="emp-details">
+        <!-- Row 1 -->
+        <div class="emp-row">
+          <div class="emp-field">
+            <span class="emp-field-label">Employee ID</span>
+            <span class="emp-field-value">@_selectedEmployee.EmployeeId</span>
+            <div class="emp-field-line"></div>
+          </div>
+          <div class="emp-field">
+            <span class="emp-field-label">Employee Name</span>
+            <span class="emp-field-value">@_selectedEmployee.Name</span>
+            <div class="emp-field-line"></div>
+          </div>
+          <div class="emp-field">
+            <span class="emp-field-label">Employee Role</span>
+            <span class="emp-field-value">@_selectedEmployee.Role</span>
+            <div class="emp-field-line"></div>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="emp-row">
+          <div class="emp-field">
+            <span class="emp-field-label">Phone Number</span>
+            <span class="emp-field-value">@_selectedEmployee.PhoneNumber</span>
+            <div class="emp-field-line"></div>
+          </div>
+          <div class="emp-field">
+            <span class="emp-field-label">Station ID</span>
+            <span class="emp-field-value emp-field-email">@(_selectedEmployee.EmployeeId ?? "N/A")</span>
+            <div class="emp-field-line"></div>
+          </div>
+          <div class="emp-field">
+            <span class="emp-field-label">Plant ID</span>
+            <span class="emp-field-value">@_selectedEmployee.PlantId</span>
+            <div class="emp-field-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Password Table -->
+      <div class="emp-table">
+        <div class="emp-table-head">
+          <span class="emp-th">Date of Joining</span>
+          <span class="emp-th">Password</span>
+          <span class="emp-th">Status</span>
+          <span class="emp-th">Actions</span>
+        </div>
+        <div class="emp-table-body">
+          @if (_filteredEmployees.Any())
+          {
+            @foreach (var emp in _filteredEmployees)
+            {
+              <div class="emp-tr">
+                <span class="emp-td">@emp.DateOfJoining.ToString("dd-MM-yyyy")</span>
+                <span class="emp-td">@emp.Password</span>
+                <span class="emp-td">
+                  <span class="emp-status @(emp.Status == EmployeeStatus.Active ? "active" : "inactive")">
+                    @(emp.Status == EmployeeStatus.Active ? "ACTIVE" : "INACTIVE")
+                  </span>
+                </span>
+                <span class="emp-td">
+                  <button class="emp-delete" @onclick="() => DeleteEmployee(emp.EmployeeId)" title="Delete employee">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                  </button>
+                </span>
+              </div>
+            }
+          }
+          else
+          {
+            <div class="emp-no-data">
+              <p>No employee records found</p>
+            </div>
+          }
+        </div>
+        @if (_filteredEmployees.Any())
+        {
+          <div class="emp-table-footer">
+            <a href="#" class="emp-view-all">View All</a>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Footer -->
+  <div class="emp-footer">
+    <img src="/images/amit.png" alt="Amit" class="emp-footer-left"/>
+    <img src="/images/AceMicromatic.png" alt="AceMicromatic" class="emp-footer-right"/>
+  </div>
+</div>
+</div>
+
+@code {
+  private List<Employee> _employees = new();
+  private List<Employee> _filteredEmployees = new();
+  private List<string> _plantNames = new();
+  private string _selectedEmployeeId = string.Empty;
+  private Employee? _selectedEmployee;
+
+  protected override async Task OnInitializedAsync()
+  {
+    try
+    {
+      Logger.LogInformation("Employee Information page initialized");
+      _employees = await EmployeeService.GetEmployeesAsync();
+      _plantNames = await EmployeeService.GetPlantNamesAsync();
+
+      if (_employees.Any())
+      {
+        _selectedEmployee = _employees.First();
+        _selectedEmployeeId = _selectedEmployee.EmployeeId;
+        _filteredEmployees = _employees.Where(e => e.EmployeeId == _selectedEmployeeId).ToList();
+      }
+    }
+    catch (Exception ex)
+    {
+      Logger.LogError(ex, "Error during initialization");
+    }
+  }
+
+  private async Task LoadSelectedEmployee()
+  {
+    if (!string.IsNullOrEmpty(_selectedEmployeeId) && _selectedEmployeeId != "Select")
+    {
+      _selectedEmployee = _employees.FirstOrDefault(e => e.EmployeeId == _selectedEmployeeId);
+      _filteredEmployees = _employees.Where(e => e.EmployeeId == _selectedEmployeeId).ToList();
+    }
+  }
+
+  private void OnEmployeeChanged()
+  {
+    if (!string.IsNullOrEmpty(_selectedEmployeeId) && _selectedEmployeeId != "Select")
+    {
+      _selectedEmployee = _employees.FirstOrDefault(e => e.EmployeeId == _selectedEmployeeId);
+      _filteredEmployees = _employees.Where(e => e.EmployeeId == _selectedEmployeeId).ToList();
+    }
+  }
+
+  private async Task DeleteEmployee(string employeeId)
+  {
+    try
+    {
+      var result = await EmployeeService.DeleteEmployeeAsync(employeeId);
+      if (result)
+      {
+        _employees = await EmployeeService.GetEmployeesAsync();
+        OnEmployeeChanged();
+      }
+    }
+    catch (Exception ex)
+    {
+      Logger.LogError(ex, "Error deleting employee");
+    }
+  }
+
+}

@@ -1,0 +1,100 @@
+@* EmployeeDetailsCard Component - Shows employee details fields *@
+@using ziprint.Models
+
+@if (Employee != null)
+{
+    <div class="details-container">
+        <!-- Row 1 -->
+        <div class="details-row">
+            <div class="detail-field">
+                <span class="detail-label">Employee ID</span>
+                <span class="detail-value">@Employee.EmployeeId</span>
+                <div class="detail-line"></div>
+            </div>
+            <div class="detail-field">
+                <span class="detail-label">Employee Name</span>
+                <span class="detail-value">@Employee.Name</span>
+                <div class="detail-line"></div>
+            </div>
+            <div class="detail-field wide">
+                <span class="detail-label">Employee Role</span>
+                <span class="detail-value">@Employee.Role</span>
+                <div class="detail-line"></div>
+            </div>
+        </div>
+        
+        <!-- Row 2 -->
+        <div class="details-row">
+            <div class="detail-field">
+                <span class="detail-label">Phone Number</span>
+                <span class="detail-value">@Employee.PhoneNumber</span>
+                <div class="detail-line"></div>
+            </div>
+            <div class="detail-field">
+                <span class="detail-label">Station ID</span>
+                <span class="detail-value">-</span>
+                <div class="detail-line"></div>
+            </div>
+            <div class="detail-field">
+                <span class="detail-label">Plant ID</span>
+                <span class="detail-value">@Employee.PlantId</span>
+                <div class="detail-line"></div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public Employee? Employee { get; set; }
+}
+
+<style>
+    .details-container {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        padding: 20px 30px;
+    }
+    
+    .details-row {
+        display: flex;
+        gap: 40px;
+    }
+    
+    .detail-field {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        min-width: 273px;
+    }
+    
+    .detail-field.wide {
+        min-width: 400px;
+        flex: 1;
+    }
+    
+    .detail-label {
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 21px;
+        letter-spacing: 0.01em;
+        color: #006A4E;
+        font-family: 'Roboto', sans-serif;
+    }
+    
+    .detail-value {
+        font-size: 40px;
+        font-weight: 300;
+        line-height: 47px;
+        color: #006A4E;
+        font-family: 'Roboto', sans-serif;
+    }
+    
+    .detail-line {
+        width: 100%;
+        height: 2px;
+        background: rgba(0, 106, 78, 0.5);
+        margin-top: 4px;
+    }
+</style>

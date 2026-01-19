@@ -1,0 +1,295 @@
+@page "/dashboard"
+@layout DashboardLayout
+@rendermode InteractiveServer
+@attribute [StreamRendering]
+@using ziprint.Models
+@using ziprint.Services
+@inject DashboardService DashboardService
+@inject ILogger<Dashboard> Logger
+
+<div class="dash-container">
+  <!-- Header Section -->
+  <header class="dash-header">
+    <div class="dash-header-left">
+      <img src="/images/chamundi.png" alt="Chamundi" class="dash-logo"/>
+      <div class="dash-header-divider"></div>
+      <div class="dash-title-group">
+        <h1 class="dash-title">ANDON</h1>
+        <span class="dash-subtitle">Dashboard</span>
+      </div>
+    </div>
+    <div class="dash-header-right">
+      <div class="dash-stat-card">
+        <span class="dash-stat-label">Date</span>
+        <span class="dash-stat-value">@DateTime.Now.ToString("dd-MM-yyyy")</span>
+      </div>
+      <div class="dash-stat-card">
+        <span class="dash-stat-label">Time</span>
+        <span class="dash-stat-value">@DateTime.Now.ToString("hh:mm tt")</span>
+      </div>
+      <div class="dash-stat-card">
+        <span class="dash-stat-label">Plant</span>
+        <span class="dash-stat-value">@_dashboardData.PlantCode</span>
+      </div>
+      <div class="dash-stat-card">
+        <span class="dash-stat-label">Shift</span>
+        <span class="dash-stat-value">@_dashboardData.CurrentShift.ShiftId</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Card -->
+  <main class="dash-main">
+    <!-- Left Panel: Production List -->
+    <section class="dash-panel dash-production-panel">
+      <div class="dash-production-header">
+        <span class="dash-prod-col-title">Part Number</span>
+        <span class="dash-prod-col-title">Count/Target</span>
+        <span class="dash-prod-col-title">% Completion</span>
+      </div>
+      <div class="dash-production-scroll">
+        @foreach (var item in _productionItems)
+        {
+          <div class="dash-prod-item @(item.IsActive ? "active" : "")">
+            <span class="dash-prod-id">@item.PartNumber</span>
+            <span class="dash-prod-count">@item.CurrentCount/@item.TargetCount</span>
+            <div class="dash-prod-progress">
+              <span class="dash-prod-percent">@item.Percentage.ToString("F2")%</span>
+              <div class="dash-progress-track">
+                <div class="dash-progress-fill" style="width: @Math.Min(item.Percentage, 100)%"></div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Middle Panel: Chart B1 (Main) -->
+    <section class="dash-panel dash-chart-panel main">
+      <div class="dash-chart-header">
+        <div class="dash-chart-info">
+          <span class="dash-chart-label">Shift Part Count</span>
+          <span class="dash-chart-value">B1223450</span>
+        </div>
+      </div>
+      <div class="dash-chart-body">
+        <div class="dash-chart-y-axis">
+          @foreach (var v in _yAxisB1)
+          {
+            <span>@v</span>
+          }
+        </div>
+        <div class="dash-chart-grid">
+          @for (int i = 0; i < 7; i++)
+          {
+            <div class="dash-grid-line"></div>
+          }
+          <div class="dash-bars-wrapper">
+            @foreach (var op in _operatorsB1)
+            {
+              <div class="dash-bar-col">
+                <span class="dash-bar-num">@op.ProductionCount</span>
+                <div class="dash-bar" style="height: @CalcHeight(op.ProductionCount, 300)%"></div>
+                <div class="dash-op-badge @(op.IsActive ? "green" : "yellow")">
+                  <span class="dash-op-dot"></span>
+                  <span class="dash-op-id">@op.OperatorId</span>
+                </div>
+                <span class="dash-op-name">@op.Name</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panels: Charts C1 & D1 -->
+    <div class="dash-side-charts">
+      <!-- Chart C1 -->
+      <section class="dash-panel dash-chart-panel small">
+        <div class="dash-chart-header">
+          <div class="dash-chart-info">
+            <span class="dash-chart-label">Shift Part Count</span>
+            <span class="dash-chart-value">C1223450</span>
+          </div>
+        </div>
+        <div class="dash-chart-body">
+          <div class="dash-chart-y-axis small">
+            @foreach (var v in _yAxisC1)
+            {
+              <span>@v</span>
+            }
+          </div>
+          <div class="dash-chart-grid">
+            @for (int i = 0; i < 7; i++)
+            {
+              <div class="dash-grid-line"></div>
+            }
+            <div class="dash-bars-wrapper">
+              @foreach (var op in _operatorsC1)
+              {
+                <div class="dash-bar-col">
+                  <span class="dash-bar-num">@op.ProductionCount</span>
+                  <div class="dash-bar" style="height: @CalcHeight(op.ProductionCount, 60)%"></div>
+                  <div class="dash-op-badge @(op.IsActive ? "green" : "yellow")">
+                    <span class="dash-op-dot"></span>
+                    <span class="dash-op-id">@op.OperatorId</span>
+                  </div>
+                  <span class="dash-op-name">@op.Name</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chart D1 -->
+      <section class="dash-panel dash-chart-panel small">
+        <div class="dash-chart-header">
+          <div class="dash-chart-info">
+            <span class="dash-chart-label">Shift Part Count</span>
+            <span class="dash-chart-value">D1223450</span>
+          </div>
+        </div>
+        <div class="dash-chart-body">
+          <div class="dash-chart-y-axis small">
+            @foreach (var v in _yAxisD1)
+            {
+              <span>@v</span>
+            }
+          </div>
+          <div class="dash-chart-grid">
+            @for (int i = 0; i < 7; i++)
+            {
+              <div class="dash-grid-line"></div>
+            }
+            <div class="dash-bars-wrapper">
+              @foreach (var op in _operatorsD1)
+              {
+                <div class="dash-bar-col">
+                  <span class="dash-bar-num">@op.ProductionCount</span>
+                  <div class="dash-bar" style="height: @CalcHeight(op.ProductionCount, 600)%"></div>
+                  <div class="dash-op-badge @(op.IsActive ? "green" : "yellow")">
+                    <span class="dash-op-dot"></span>
+                    <span class="dash-op-id">@op.OperatorId</span>
+                  </div>
+                  <span class="dash-op-name">@op.Name</span>
+                  @if (!string.IsNullOrEmpty(op.StatusMessage))
+                  {
+                    <span class="dash-op-status">@op.StatusMessage</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Info Cards -->
+    <div class="dash-info-cards">
+      <div class="dash-info-card">
+        <span class="dash-info-label">Shoeboxes in Inventory</span>
+        <span class="dash-info-value">
+          @_dashboardData.ShoeboxesInventory <span class="dash-info-unit">Nos.</span>
+        </span>
+      </div>
+      <div class="dash-info-card">
+        <span class="dash-info-label">Master boxes ready for dispatch</span>
+        <span class="dash-info-value">
+          @_dashboardData.MasterBoxesReady <span class="dash-info-unit">Nos.</span>
+        </span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="dash-footer">
+    <img src="/images/amit.png" alt="Amit" class="dash-footer-left"/>
+    <img src="/images/AceMicromatic.png" alt="AceMicromatic" class="dash-footer-right"/>
+  </footer>
+</div>
+
+@code {
+  private DashboardData _dashboardData = new();
+  private List<ProductionItem> _productionItems = new();
+  private List<OperatorData> _operatorsB1 = new();
+  private List<OperatorData> _operatorsC1 = new();
+  private List<OperatorData> _operatorsD1 = new();
+  private int[] _yAxisB1 = { 300, 250, 200, 150, 100, 50, 0 };
+  private int[] _yAxisC1 = { 60, 50, 40, 30, 20, 10, 0 };
+  private int[] _yAxisD1 = { 600, 500, 400, 300, 200, 100, 0 };
+  private Timer? _timer;
+
+  protected override async Task OnInitializedAsync()
+  {
+    Logger.LogInformation("Dashboard page initialized at {Time}", DateTime.Now);
+    await LoadData();
+
+    _timer = new Timer(_ => InvokeAsync(async () =>
+    {
+      await LoadData();
+      StateHasChanged();
+    }), null, TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(30));
+  }
+
+  private async Task LoadData()
+  {
+    try
+    {
+      _dashboardData = await DashboardService.GetDashboardDataAsync();
+
+      // Set default values if not loaded
+      _dashboardData.PlantCode = string.IsNullOrEmpty(_dashboardData.PlantCode) ? "CDC - 01" : _dashboardData.PlantCode;
+      _dashboardData.ShoeboxesInventory = _dashboardData.ShoeboxesInventory > 0 ? _dashboardData.ShoeboxesInventory : 751;
+      _dashboardData.MasterBoxesReady = _dashboardData.MasterBoxesReady > 0 ? _dashboardData.MasterBoxesReady : 5;
+
+      _productionItems = new()
+      {
+        new() { PartNumber = "A1223450", CurrentCount = 754, TargetCount = 1300, Percentage = 52.56, IsActive = false },
+        new() { PartNumber = "B1223450", CurrentCount = 354, TargetCount = 1300, Percentage = 32.43, IsActive = true },
+        new() { PartNumber = "C1223450", CurrentCount = 412, TargetCount = 1300, Percentage = 41.34, IsActive = true },
+        new() { PartNumber = "D1223450", CurrentCount = 1024, TargetCount = 1300, Percentage = 81.56, IsActive = true },
+        new() { PartNumber = "A12234504", CurrentCount = 761, TargetCount = 1300, Percentage = 53.46, IsActive = false },
+        new() { PartNumber = "A12234504", CurrentCount = 167, TargetCount = 1300, Percentage = 12.96, IsActive = false },
+        new() { PartNumber = "A12234504", CurrentCount = 346, TargetCount = 1300, Percentage = 26.76, IsActive = false },
+        new() { PartNumber = "A12234504", CurrentCount = 952, TargetCount = 1300, Percentage = 79.12, IsActive = false },
+        new() { PartNumber = "A12234504", CurrentCount = 1204, TargetCount = 1300, Percentage = 93.76, IsActive = false }
+      };
+
+      _operatorsB1 = new()
+      {
+        new() { OperatorId = "S-05", Name = "Operator 5", ProductionCount = 248, IsActive = true },
+        new() { OperatorId = "S-06", Name = "Operator 6", ProductionCount = 260, IsActive = true }
+      };
+
+      _operatorsC1 = new()
+      {
+        new() { OperatorId = "S-07", Name = "Operator 7", ProductionCount = 86, IsActive = true }
+      };
+
+      _operatorsD1 = new()
+      {
+        new() { OperatorId = "S-08", Name = "Operator 8", ProductionCount = 81, IsActive = false, StatusMessage = "Station 8 is not in production" }
+      };
+
+      Logger.LogInformation("Dashboard data loaded successfully");
+    }
+    catch (Exception ex)
+    {
+      Logger.LogError(ex, "Error loading dashboard data");
+    }
+  }
+
+  private double CalcHeight(int count, int max) => Math.Min((count / (double)max) * 100, 100);
+
+  public void Dispose() => _timer?.Dispose();
+
+  public class ProductionItem
+  {
+    public string PartNumber { get; set; } = "";
+    public int CurrentCount { get; set; }
+    public int TargetCount { get; set; }
+    public double Percentage { get; set; }
+    public bool IsActive { get; set; }
+  }
+}

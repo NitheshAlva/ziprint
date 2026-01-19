@@ -1,0 +1,172 @@
+@* EmployeeDataTable Component - Table for employee data *@
+@using ziprint.Models
+
+<div class="table-container">
+    <!-- Table Header -->
+    <div class="table-header">
+        <span class="th-col date">Date of Joining</span>
+        <span class="th-col password">Password</span>
+        <span class="th-col status">Status</span>
+        <span class="th-col actions">Actions</span>
+    </div>
+    
+    <!-- Table Body -->
+    <div class="table-body">
+        @if (Employees != null && Employees.Any())
+        {
+            @foreach (var employee in Employees)
+            {
+                <div class="table-row">
+                    <span class="td-col date">@employee.DateOfJoining.ToString("dd-MM-yyyy")</span>
+                    <span class="td-col password">@employee.Password</span>
+                    <span class="td-col status">
+                        <span class="status-badge @(employee.Status == EmployeeStatus.Active ? "active" : "inactive")">
+                            @employee.Status.ToString().ToUpper()
+                        </span>
+                    </span>
+                    <span class="td-col actions">
+                        <button class="delete-btn" @onclick="() => OnDelete.InvokeAsync(employee.EmployeeId)">✕</button>
+                    </span>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="table-row empty">
+                <span class="no-data">No employees found</span>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public List<Employee>? Employees { get; set; }
+    
+    [Parameter]
+    public EventCallback<string> OnDelete { get; set; }
+}
+
+<style>
+    .table-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .table-header {
+        display: flex;
+        align-items: center;
+        height: 64px;
+        background: rgba(74, 105, 96, 0.1);
+        border: 0.5px solid #006A4E;
+        border-radius: 8px;
+        padding: 0 20px;
+    }
+    
+    .th-col {
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 130%;
+        text-align: center;
+        letter-spacing: 0.01em;
+        color: #006A4E;
+        font-family: 'Roboto', sans-serif;
+    }
+    
+    .th-col.date { width: 25%; }
+    .th-col.password { width: 25%; }
+    .th-col.status { width: 25%; }
+    .th-col.actions { width: 25%; }
+    
+    .table-body {
+        display: flex;
+        flex-direction: column;
+        max-height: 200px;
+        overflow-y: auto;
+    }
+    
+    .table-row {
+        display: flex;
+        align-items: center;
+        min-height: 55px;
+        padding: 0 20px;
+        border-bottom: 1px solid #F0F0F0;
+    }
+    
+    .table-row:hover {
+        background: rgba(170, 203, 196, 0.08);
+    }
+    
+    .table-row.empty {
+        justify-content: center;
+        min-height: 80px;
+    }
+    
+    .td-col {
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 130%;
+        text-align: center;
+        letter-spacing: 0.01em;
+        color: #006A4E;
+        font-family: 'Roboto', sans-serif;
+    }
+    
+    .td-col.date { width: 25%; }
+    .td-col.password { width: 25%; }
+    .td-col.status { width: 25%; }
+    .td-col.actions { width: 25%; }
+    
+    .status-badge {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        padding: 4px 10px;
+        min-width: 76px;
+        height: 29px;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 130%;
+        text-align: center;
+        letter-spacing: 0.01em;
+        font-family: 'Roboto', sans-serif;
+    }
+    
+    .status-badge.active {
+        background: #7CF4A4;
+        color: #006A4E;
+    }
+    
+    .status-badge.inactive {
+        background: #FFD5D5;
+        color: #FF0000;
+    }
+    
+    .delete-btn {
+        width: 24px;
+        height: 24px;
+        background: #FFD5D5;
+        border: 1.5px solid #FF0000;
+        border-radius: 4px;
+        color: #FF0000;
+        font-size: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+    }
+    
+    .delete-btn:hover {
+        background: #FF0000;
+        color: white;
+    }
+    
+    .no-data {
+        color: #999;
+        font-style: italic;
+        font-size: 16px;
+    }
+</style>

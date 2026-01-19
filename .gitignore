@@ -1,0 +1,76 @@
+## Build results
+bin/
+obj/
+out/
+
+## User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Rider
+.idea/
+*.sln.iml
+
+## VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+## Visual Studio
+.vs/
+
+## OS generated files
+.DS_Store
+Thumbs.db
+
+## Logs
+*.log
+
+## NuGet packages (optional – usually restored automatically)
+#packages/
+#*.nupkg
+
+## Blazor WebAssembly
+wwwroot/service-worker-assets.js
+
+## ASP.NET Core
+appsettings.Development.json
+appsettings.Local.json
+
+## Secrets
+secrets.json
+
+## Publish output
+publish/
+
+## Test results
+TestResults/
+
+## Coverage
+coverage/
+*.coverage
+*.coveragexml
+
+## Node (if using npm with Blazor)
+node_modules/
+
+## SQLite / Local DB
+*.db
+*.db-shm
+*.db-wal
+
+## Environment files
+.env
+.env.*
+
+## Backup / temp files
+*.bak
+*.tmp
+*.swp
+
+Reference

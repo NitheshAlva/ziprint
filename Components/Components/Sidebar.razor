@@ -1,0 +1,68 @@
+@* Sidebar Component - Green navigation area on left *@
+
+<div class="sidebar">
+    <nav class="sidebar-nav">
+        <a href="/" class="nav-link">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Home</span>
+        </a>
+        <a href="/dashboard" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+        <a href="/employee-information" class="nav-link active">
+            <span class="nav-icon">👥</span>
+            <span class="nav-text">Employee Info</span>
+        </a>
+    </nav>
+</div>
+
+<style>
+    .sidebar {
+        width: 387px;
+        height: 100%;
+        background: #006A4E;
+        display: flex;
+        flex-direction: column;
+        padding: 30px 20px;
+        flex-shrink: 0;
+    }
+    
+    .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 80px;
+    }
+    
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 16px 20px;
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 500;
+        border-radius: 10px;
+        transition: background 0.2s;
+    }
+    
+    .nav-link:hover {
+        background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .nav-link.active {
+        background: rgba(255, 255, 255, 0.25);
+    }
+    
+    .nav-icon {
+        font-size: 24px;
+        width: 30px;
+        text-align: center;
+    }
+    
+    .nav-text {
+        font-family: 'Roboto', sans-serif;
+    }
+</style>
